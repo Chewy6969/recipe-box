@@ -9,7 +9,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pytest
-uvicorn main:app --reload
+uvicorn main:app --reload --port 5000
 ```
 
 Open the interactive API documentation at `http://127.0.0.1:8000/docs`.
@@ -23,6 +23,15 @@ Open the interactive API documentation at `http://127.0.0.1:8000/docs`.
 - `GET /recipes/{id}` — get a recipe
 - `PUT /recipes/{id}` — replace a recipe
 - `DELETE /recipes/{id}` — delete a recipe
+
+### Register a user
+
+The `/register` endpoint requires `email` and `password`. `username` is not used.
+
+```bash
+curl -i -X POST http://localhost:5000/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test1@example.com","password":"SuperSecret123"}'
 
 The SQLite database is stored in `recipe_box.db` and is created automatically at startup.
 
